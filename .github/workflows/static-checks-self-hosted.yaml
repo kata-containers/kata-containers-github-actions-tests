@@ -1,10 +1,23 @@
+# The static checks that need a runner GitHub does not hand out: arm64, s390x
+# and ppc64le. They run on every push to every pull request, fork or not, with
+# no label in the way.
+#
+# That means a fork's code compiles and its unit tests run on machines the
+# project owns, which is a risk taken deliberately: a static check nobody sees
+# until a maintainer remembers to ask for it is a check that stops being run,
+# and the alternative on offer - a label - is what left contributors waiting on
+# a maintainer's afternoon in the first place. The event is pull_request, so
+# none of this comes near a secret.
+#
+# Label events are deliberately not in the list below. Nothing here reads a
+# label, so a label arriving or leaving has nothing to say about these checks,
+# and having it re-run the whole matrix was pure waste.
 on:
   pull_request:
     types:
       - opened
       - synchronize
       - reopened
-      - labeled # a workflow runs only when the 'ok-to-test' label is added
 
 permissions: {}
 
@@ -15,7 +28,6 @@ concurrency:
 name: Static checks self-hosted
 jobs:
   skipper:
-    if: ${{ contains(github.event.pull_request.labels.*.name, 'ok-to-test') }}
     uses: ./.github/workflows/gatekeeper-skipper.yaml
     with:
       commit-hash: ${{ github.event.pull_request.head.sha }}
