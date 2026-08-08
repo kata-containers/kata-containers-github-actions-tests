@@ -140,3 +140,4 @@ UNBINDABLE
 RAII
 Virt
 sysfs
+zvsi
