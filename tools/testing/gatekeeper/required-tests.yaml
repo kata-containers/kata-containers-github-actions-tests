@@ -22,9 +22,10 @@ paths:
   # pull_request resolves them from the pull request, the trusted one because it
   # dispatches its suites on a branch carrying the pull request's commit - so
   # requiring them here means a change to a suite is exercised before it merges.
-  # Four files are still exempt for want of any way to do it: the trusted lane
-  # itself, gatekeeper.yaml, retest.yaml and revoke-ok-to-test.yaml, which a
-  # privileged trigger always reads from the default branch.
+  # Five files are still exempt for want of any way to do it: the trusted lane
+  # itself, ci-pr-branch-cleanup.yaml, gatekeeper.yaml, retest.yaml and
+  # revoke-ok-to-test.yaml, which a privileged trigger always reads from the
+  # default branch. docs/design/ci-two-lanes.md keeps the list.
   - "^\\.github/workflows/": ["test", "test-trusted", "test-prt"]
   - "^docs/": ["static"]
   - "^mkdocs\\.yaml$": ["static"]
